@@ -1,0 +1,18 @@
+from playwright.sync_api import sync_playwright,expect
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=False,slow_mo=500)
+    page = browser.new_page()
+    page.goto("https://the-internet.herokuapp.com/login")
+    page.locator('#username').fill("tomsmith")
+    page.locator('#password').fill("SuperSecretPassword")
+    username_value = page.locator('#username').input_value()
+    password_value = page.locator('#password').input_value()
+    print(f"Username field value: {username_value}")
+    print(f"Password field value: {password_value}")
+    page.locator('#username').clear()
+    page.locator('#password').clear()
+    page.locator('#username').type("tomsmith", delay=100)
+    page.locator('#password').press_sequentially("SuperSecretPassword", delay=100)
+    page.locator("button[type='submit']").click()
+    page.wait_for_timeout(2000)
+    browser.close()
